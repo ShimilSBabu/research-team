@@ -6,11 +6,10 @@ import streamlit as st
 import websocket
 import json
 from logging import getLogger
+import os
+from dotenv import load_dotenv
 
-<<<<<<< HEAD
 logger=getLogger(__name__)
-=======
-from helper_functions import markdown_to_pdf, send_pdf_email
 
 load_dotenv()
 
@@ -23,7 +22,6 @@ print(f'RECEIVER_EMAIL_ID ({type(RECEIVER_EMAIL_ID)}): {RECEIVER_EMAIL_ID}')
 # port="8080"
 response_flag=False
 markdown_flag=False
->>>>>>> feature/readme
 
 logger.info(msg="Streamlit launching.")
 st.title("The Agentic Research Team")
