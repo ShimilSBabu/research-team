@@ -7,7 +7,23 @@ import websocket
 import json
 from logging import getLogger
 
+<<<<<<< HEAD
 logger=getLogger(__name__)
+=======
+from helper_functions import markdown_to_pdf, send_pdf_email
+
+load_dotenv()
+
+host="http://127.0.0.1"
+host=os.getenv("RENDER_HOST", "")
+port=os.getenv("RENDER_PROT", "8080")
+RECEIVER_EMAIL_ID=os.getenv("RECEIVER_EMAIL_ID","")
+print(f'RECEIVER_EMAIL_ID ({type(RECEIVER_EMAIL_ID)}): {RECEIVER_EMAIL_ID}')
+
+# port="8080"
+response_flag=False
+markdown_flag=False
+>>>>>>> feature/readme
 
 logger.info(msg="Streamlit launching.")
 st.title("The Agentic Research Team")

@@ -68,8 +68,13 @@ if __name__ == "__main__":
     print("__main__"*30)
     uvicorn.run(
         app="main:app",
+<<<<<<< HEAD
         host=FASTAPI_HOST,
         port=FASTAPI_PORT,
+=======
+        # host=os.getenv("FASTAPI_HOST", "0.0.0.0"),
+        # port=os.getenv("FASTAPI_PORT","8080"),
+>>>>>>> feature/readme
         # use_colors=True,
         # reload=True
     )
