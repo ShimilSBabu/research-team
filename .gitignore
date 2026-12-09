@@ -228,3 +228,7 @@ logs/*
 */credentials.json
 */token.json
 personal.md
+js_trial.html
+*.tex
+*.pdf
+ws_trial.py

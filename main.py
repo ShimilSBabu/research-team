@@ -45,8 +45,8 @@ if __name__ == "__main__":
     load_dotenv()
     uvicorn.run(
         app="main:app",
-        host=os.getenv("FASTAPI_HOST", "0.0.0.0"),
-        port=os.getenv("FASTAPI_PORT",8080),
+        # host=os.getenv("FASTAPI_HOST", "0.0.0.0"),
+        # port=os.getenv("FASTAPI_PORT","8080"),
         # use_colors=True,
         # reload=True
     )
