@@ -9,21 +9,26 @@ from langgraph.prebuilt import ToolNode
 from typing import Annotated, Sequence
 from langgraph.graph.message import add_messages
 from logging import getLogger
+from langchain_litellm import ChatLiteLLM
 
 logger=getLogger(__name__)
 
 load_dotenv()
 
 MODELS=[
-        "mistral-small-latest",
-        "mistral-medium-latest",
-        "mistral-large-latest",
+        "ministral-3b-latest",
+        "ministral-8b-latest",
+        # "mistral-small-latest",
+        # "mistral-medium-latest",
+        # "mistral-large-latest",
         ]
 API_KEYS=[
-    os.environ["MISTRAL_API_KEY_1"],
-    os.environ["MISTRAL_API_KEY_2"],
-    os.environ["MISTRAL_API_KEY_3"],
+    os.environ["MISTRAL_API_KEY"],
+    os.environ["MISTRAL_AUTONOMOUS_API_KEY"],
+    os.environ["MISTRAL_API_KEY_EJ"],
 ]
+
+SLEEP_TIME=10
 
 def get_specialized_llm(temperature, model=MODELS[0], api_key=API_KEYS[0], max_tokens=200000):
     return ChatMistralAI(
@@ -46,11 +51,15 @@ async def _get_llm_responce(messages, api_key, model, temperature, structured_ou
     logger.debug(msg="Connecting to the LLM.")
     start_time=perf_counter()
     try:
-        llm = ChatMistralAI(
-            model=model,
-            temperature=temperature,
-            api_key=api_key,
-            max_tokens=64000
+        # llm = ChatMistralAI(
+        #     model=model,
+        #     temperature=temperature,
+        #     api_key=api_key,
+        #     max_tokens=64000
+        # )
+        llm=ChatLiteLLM(
+            model="gemini/gemini-3.5-flash-lite",
+            # temperature=0.3
         )
         if structured_output:
             logger.debug(msg="Equpping the LLM with the required schema.")
@@ -101,8 +110,8 @@ async def call_llm(messages, temperature=0.3, max_retries=15, llm_purpose=__name
                 logger.info(msg=f"LLM returing the response. Latency: {latency:.6f} seconds.")
                 return response
             retry_count += 1
-        logger.debug(msg="LLM sleeping for 5 seconds.")
-        sleep(5)
+        logger.debug(msg=f"LLM sleeping for {SLEEP_TIME} seconds.")
+        sleep(SLEEP_TIME)
 
 
 

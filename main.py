@@ -6,9 +6,16 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect, WebSocketException
 import uvicorn
 from logging import getLogger
 import asyncio
+from langfuse.langchain import CallbackHandler
+from langfuse import propagate_attributes
 
 logger=getLogger(__name__)
 app=FastAPI()
+langfuse_handler=CallbackHandler()
+
+config={
+    "callbacks":[langfuse_handler]
+}
 
 print("=/"*30)
 
@@ -34,17 +41,28 @@ async def main(websocket:WebSocket):
     }
     logger.info(msg="Research starting.")
     researcher_agent_results_list=[]
-    async for chunk in graph.astream(input=initial_state, stream_mode="updates"):
-        logger.info(msg=f"streaming chunk ({type(chunk)}): {chunk}")
-        answer=chunk[list(chunk.keys())[0]]["streaming_display"]
-        if list(chunk.keys())[0]=="researcher":
-            researcher_agent_results_list.extend(answer)
-            combined_researcher_results="\n- ".join(researcher_agent_results_list)
-            answer="- "+combined_researcher_results
-        if list(chunk.keys())[0]=="fact_checker":
-            researcher_agent_results_list=[]
-        if answer:
-            await websocket.send_json(data={"type": "data", "answer": answer})
+    with propagate_attributes(
+        user_id="test_user_1",
+        session_id="test_session_1",
+        metadata={
+            "metadata_test_key_1": "metadata_test_value_1",
+            "metadata_test_key_2": "metadata_test_value_2"
+        },
+        version="1.0.0",
+        environment="dev",
+        trace_name="Research Test Trace"
+    ):
+        async for chunk in graph.astream(input=initial_state, stream_mode="updates", config=config):
+            logger.info(msg=f"streaming chunk ({type(chunk)}): {chunk}")
+            answer=chunk[list(chunk.keys())[0]]["streaming_display"]
+            if list(chunk.keys())[0]=="researcher":
+                researcher_agent_results_list.extend(answer)
+                combined_researcher_results="\n- ".join(researcher_agent_results_list)
+                answer="- "+combined_researcher_results
+            if list(chunk.keys())[0]=="fact_checker":
+                researcher_agent_results_list=[]
+            if answer:
+                await websocket.send_json(data={"type": "data", "answer": answer})
 
     await websocket.send_json(data={"type": "Done"})
 
@@ -68,13 +86,8 @@ if __name__ == "__main__":
     print("__main__"*30)
     uvicorn.run(
         app="main:app",
-<<<<<<< HEAD
-        host=FASTAPI_HOST,
-        port=FASTAPI_PORT,
-=======
         # host=os.getenv("FASTAPI_HOST", "0.0.0.0"),
         # port=os.getenv("FASTAPI_PORT","8080"),
->>>>>>> feature/readme
         # use_colors=True,
         # reload=True
     )
