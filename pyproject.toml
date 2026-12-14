@@ -18,6 +18,7 @@ dependencies = [
     "langfuse>=4.14.2",
     "langgraph>=1.2.10",
     "markdown>=3.10.3",
+    "pydantic>=2.13.4",
     "reportlab>=5.0.0",
     "resend>=2.36.0",
     "rich>=15.0.0",

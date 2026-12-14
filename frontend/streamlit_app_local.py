@@ -15,7 +15,7 @@ load_dotenv()
 
 host="http://127.0.0.1"
 # host=os.getenv("RENDER_HOST", "")
-port=8080
+port=8000
 RECEIVER_EMAIL_ID=os.getenv("RECEIVER_EMAIL_ID","")
 print(f'RECEIVER_EMAIL_ID ({type(RECEIVER_EMAIL_ID)}): {RECEIVER_EMAIL_ID}')
 

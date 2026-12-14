@@ -19,6 +19,11 @@ config={
 
 print("=/"*30)
 
+@app.get(path="/health_check")
+async def health_check():
+    logger.info("Performing health check.")
+    return {"status": 200, "content":"Healthy"}
+
 @app.websocket(path="/research")
 async def main(websocket:WebSocket):
 
@@ -83,10 +88,11 @@ async def main(websocket:WebSocket):
 
 
 if __name__ == "__main__":
-    print("__main__"*30)
+    # print("__main__"*30)
+    import os
     uvicorn.run(
         app="main:app",
-        # host=os.getenv("FASTAPI_HOST", "0.0.0.0"),
+        host=os.getenv("FASTAPI_HOST", "0.0.0.0"),
         # port=os.getenv("FASTAPI_PORT","8080"),
         # use_colors=True,
         # reload=True
